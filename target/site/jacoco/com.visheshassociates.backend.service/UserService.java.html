@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">vishesh-backend</a> &gt; <a href="index.source.html" class="el_package">com.visheshassociates.backend.service</a> &gt; <span class="el_source">UserService.java</span></div><h1>UserService.java</h1><pre class="source lang-java linenums">package com.visheshassociates.backend.service;
+
+import com.visheshassociates.backend.model.User;
+import com.visheshassociates.backend.repository.UserRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+<span class="fc" id="L11">    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();</span>
+
+<span class="fc" id="L13">    public UserService(UserRepository userRepository) {</span>
+<span class="fc" id="L14">        this.userRepository = userRepository;</span>
+<span class="fc" id="L15">    }</span>
+
+    public User registerUser(User user) {
+        // basic checks
+<span class="fc bfc" id="L19" title="All 2 branches covered.">        if (userRepository.existsByUsername(user.getUsername())) {</span>
+<span class="fc" id="L20">            throw new IllegalArgumentException(&quot;Username already taken&quot;);</span>
+        }
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if (userRepository.existsByEmail(user.getEmail())) {</span>
+<span class="fc" id="L23">            throw new IllegalArgumentException(&quot;Email already in use&quot;);</span>
+        }
+        // encode password
+<span class="fc" id="L26">        user.setPassword(passwordEncoder.encode(user.getPassword()));</span>
+<span class="pc bpc" id="L27" title="3 of 4 branches missed.">        if (user.getRoles() == null || user.getRoles().isBlank()) {</span>
+<span class="fc" id="L28">            user.setRoles(&quot;ROLE_CLIENT&quot;);</span>
+        }
+<span class="fc" id="L30">        return userRepository.save(user);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

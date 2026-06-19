@@ -1,0 +1,6 @@
+com\visheshassociates\backend\model\User.class
+com\visheshassociates\backend\controller\AuthController.class
+com\visheshassociates\backend\VisheshBackendApplication.class
+com\visheshassociates\backend\service\UserService.class
+com\visheshassociates\backend\config\SecurityConfig.class
+com\visheshassociates\backend\repository\UserRepository.class
