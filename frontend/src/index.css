@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg: #f8fafc;
+  --muted: #475569;
+  --accent: #0ea5a4;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--muted);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Small helper for colorful stat badges */
+.stat-badge{ background: linear-gradient(90deg,#06b6d4 0%,#7c3aed 100%); color: white }
+
+/* Improve container spacing on large screens */
+.container{ max-width: 1100px }
