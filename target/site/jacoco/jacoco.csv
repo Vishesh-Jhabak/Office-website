@@ -1,6 +1,0 @@
-GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
-vishesh-backend,com.visheshassociates.backend.controller,AuthController,6,20,0,0,2,7,0,3,0,3
-vishesh-backend,com.visheshassociates.backend.model,User,0,53,0,0,0,17,0,12,0,12
-vishesh-backend,com.visheshassociates.backend.config,SecurityConfig,31,7,0,0,6,2,2,2,2,2
-vishesh-backend,com.visheshassociates.backend,VisheshBackendApplication,8,0,0,0,3,0,2,0,2,0
-vishesh-backend,com.visheshassociates.backend.service,UserService,4,52,3,5,0,12,2,4,0,2
